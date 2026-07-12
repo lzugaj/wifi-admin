@@ -1,4 +1,4 @@
-package com.luv2code.ht.wifiadmin.integration;
+package com.luv2code.ht.wifiadmin.soap;
 
 import com.luv2code.ht.wifiadmin.entity.WifiBand;
 import com.luv2code.ht.wifiadmin.entity.WifiConfiguration;

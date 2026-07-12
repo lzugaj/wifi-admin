@@ -1,4 +1,4 @@
-package com.luv2code.ht.wifiadmin.integration;
+package com.luv2code.ht.wifiadmin.soap;
 
 import org.glassfish.jaxb.runtime.marshaller.NamespacePrefixMapper;
 

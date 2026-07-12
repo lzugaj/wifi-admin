@@ -3,8 +3,8 @@ plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
     alias(libs.plugins.lombok)
-
-    id "com.github.bjornvester.wsdl2java" version "2.0.2"
+    alias(libs.plugins.jacoco)
+    alias(libs.plugins.wsdl2java)
 }
 
 group = "com.luv2code"
@@ -70,4 +70,33 @@ sourceSets {
 
 tasks.named("compileJava") {
     dependsOn(tasks.named("wsdl2java"))
+}
+
+jacoco {
+    toolVersion = "0.8.14"
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: [
+                    "**/com/luv2code/ht/wifiadmin/rest/dto/**",
+                    "**/com/luv2code/ht/wifiadmin/config/**",
+                    "**/com/luv2code/ht/wifiadmin/rest/handler/response/**",
+                    "**/com/luv2code/ht/wifiadmin/rest/handler/WifiAdminRestExceptionHandler*",
+                    "**/com/luv2code/ht/wifiadmin/util/**",
+                    "**/com/luv2code/ht/wifiadmin/wsdl/**",
+                    "**/com/luv2code/ht/wifiadmin/WifiAdminApplication*",
+                    "**/com/luv2code/ht/wifiadmin/soap/SoapConfig*",
+                    "**/local/wifi_admin/platform/v1/**"
+            ])
+        }))
+    }
 }

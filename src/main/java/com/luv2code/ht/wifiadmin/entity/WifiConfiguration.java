@@ -47,7 +47,7 @@ public class WifiConfiguration {
     private EncryptionType encryptionType;
 
     @Getter
-    @Column(name = "password", length = 255)
+    @Column(name = "password")
     private String password;
 
     @Builder

@@ -2,8 +2,8 @@ package com.luv2code.ht.wifiadmin.service;
 
 import com.luv2code.ht.wifiadmin.entity.WifiConfiguration;
 import com.luv2code.ht.wifiadmin.exception.CpeNotFoundException;
-import com.luv2code.ht.wifiadmin.integration.WifiPlatformSoapClient;
-import com.luv2code.ht.wifiadmin.integration.WifiPlatformSoapMapper;
+import com.luv2code.ht.wifiadmin.soap.WifiPlatformSoapClient;
+import com.luv2code.ht.wifiadmin.soap.WifiPlatformSoapMapper;
 import com.luv2code.ht.wifiadmin.repository.WifiConfigurationRepository;
 import com.luv2code.ht.wifiadmin.rest.dto.WifiConfigurationDTO;
 import com.luv2code.ht.wifiadmin.rest.mapper.WifiConfigurationMapper;

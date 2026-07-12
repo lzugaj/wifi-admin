@@ -25,7 +25,7 @@ wifi-admin:
     endpoint: http://localhost:8080/platform
   sync:
     cron: '0/30 * * * * *' # Every 30 seconds
-    batch-size: 1
+    batch-size: 4
   security:
     encryption-key: 'mySecret16CharKy' # Must be 16 characters long for AES-128
     api-key: 'test'

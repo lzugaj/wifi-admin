@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import tools.jackson.databind.ObjectMapper;
@@ -18,6 +20,7 @@ import tools.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.util.Collections;
 
 @Component
 public class ApiKeyFilter extends OncePerRequestFilter {
@@ -42,6 +45,14 @@ public class ApiKeyFilter extends OncePerRequestFilter {
         String clientKey = request.getHeader("X-API-KEY");
 
         if (expectedApiKey.equals(clientKey)) {
+            var authentication = new UsernamePasswordAuthenticationToken(
+                    "API_USER",
+                    null,
+                    Collections.emptyList()
+            );
+
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+
             filterChain.doFilter(request, response);
         } else {
             response.setStatus(HttpStatus.UNAUTHORIZED.value());

@@ -4,7 +4,7 @@ CREATE TABLE wifi_configuration (
     wifi_band VARCHAR(50) NOT NULL,
     ssid VARCHAR(255) NOT NULL,
     encryption_type VARCHAR(50) NOT NULL,
-    password VARCHAR(1024)
+    password TEXT
 );
 
 ALTER TABLE wifi_configuration
