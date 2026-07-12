@@ -13,7 +13,7 @@ services:
       - ./mockoon/platform-mock.json:/data/platform-mock.json:ro
     ports:
       - '8080:3000'
-    
+  
   db:
     image: 'postgres:latest'
     container_name: ht_admin_wifi_db
@@ -25,6 +25,6 @@ services:
       - '5433:5432'
     volumes:
       - postgres_data:/var/lib/postgresql
-  
+
 volumes:
   postgres_data:
