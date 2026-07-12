@@ -34,21 +34,9 @@ git clone <repository-url>
 cd wifi-admin
 ```
 
-## 2. Start required services
+## 2. Start the application
 
-Start PostgreSQL and the SOAP Platform mock:
-
-```bash
-docker compose up -d
-```
-
-Verify the containers are running:
-
-```bash
-docker ps
-```
-
-## 3. Start the application
+This project utilizes Spring Boot Docker Compose support. You do not need to run docker-compose up manually; Spring Boot will automatically detect your compose.yaml and start the required PostgreSQL and SOAP Platform mock containers when the application starts.
 
 ```bash
 ./gradlew bootRun
@@ -59,6 +47,8 @@ The application will be available at:
 ```
 http://localhost:8081
 ```
+
+(Note: The Docker containers will automatically shut down when you stop the application.)
 
 ---
 
