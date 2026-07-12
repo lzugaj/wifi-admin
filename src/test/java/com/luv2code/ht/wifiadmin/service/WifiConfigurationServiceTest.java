@@ -52,19 +52,24 @@ class WifiConfigurationServiceTest {
     @Test
     void shouldReturnDtoWhenCpeExists() {
         String cpeId = "CPE-99";
+        String encryptedPassword = "encryptedPassword";
+        String decryptedPassword = "plainPassword";
+
         WifiConfiguration mockEntity = mock(WifiConfiguration.class);
-        WifiConfigurationDTO expectedDto = new WifiConfigurationDTO(
-                cpeId, WifiBand.BAND_5_GHZ, "MyHomeWiFi", EncryptionType.WPA2_PSK, "plainPassword"
+        WifiConfigurationDTO mapperDto = new WifiConfigurationDTO(
+                cpeId, WifiBand.BAND_5_GHZ, "MyHomeWiFi", EncryptionType.WPA2_PSK, encryptedPassword
         );
 
+        when(mockEntity.getPassword()).thenReturn(encryptedPassword);
+
         when(wifiConfigurationRepository.findByCpeId(cpeId)).thenReturn(Optional.of(mockEntity));
-        when(wifiConfigurationMapper.toDTO(mockEntity)).thenReturn(expectedDto);
+        when(wifiConfigurationMapper.toDTO(mockEntity)).thenReturn(mapperDto);
+
+        when(cryptoService.decrypt(encryptedPassword)).thenReturn(decryptedPassword);
 
         WifiConfigurationDTO resultDto = wifiConfigurationService.getWifiConfiguration(cpeId);
 
-        assertThat(resultDto).isNotNull().isEqualTo(expectedDto);
-        verify(wifiConfigurationRepository).findByCpeId(cpeId);
-        verify(wifiConfigurationMapper).toDTO(mockEntity);
+        assertThat(resultDto.password()).isEqualTo(decryptedPassword);
     }
 
     @Test

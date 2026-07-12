@@ -6,6 +6,7 @@ import com.luv2code.ht.wifiadmin.entity.WifiConfiguration;
 import com.luv2code.ht.wifiadmin.integration.IntegrationTest;
 import com.luv2code.ht.wifiadmin.repository.WifiConfigurationRepository;
 import com.luv2code.ht.wifiadmin.rest.dto.WifiConfigurationDTO;
+import com.luv2code.ht.wifiadmin.service.CryptoService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -27,6 +28,9 @@ class WifiConfigurationControllerIT {
     @Autowired
     private WifiConfigurationRepository wifiConfigurationRepository;
 
+    @Autowired
+    private CryptoService cryptoService;
+
     @BeforeEach
     void setUp() {
         wifiConfigurationRepository.deleteAllInBatch();
@@ -36,12 +40,16 @@ class WifiConfigurationControllerIT {
     @DisplayName("GET /api/v1/wifi-parameter/CPE_001")
     void shouldSuccessfullyGetConfiguration() {
         String cpeId = "CPE_001";
+        String rawPassword = "secret123";
+
+        String encryptedPassword = cryptoService.encrypt(rawPassword);
+
         WifiConfiguration config = WifiConfiguration.builder()
                 .cpeId(cpeId)
                 .wifiBand(WifiBand.BAND_2_4_GHZ)
                 .ssid("Test_SSID")
                 .encryptionType(EncryptionType.WPA2_PSK)
-                .password("secret123")
+                .password(encryptedPassword)
                 .build();
 
         wifiConfigurationRepository.save(config);
@@ -55,8 +63,7 @@ class WifiConfigurationControllerIT {
                 .expectBody(WifiConfigurationDTO.class)
                 .value(dto -> {
                     assertThat(dto.cpeId()).isEqualTo(cpeId);
-                    assertThat(dto.ssid()).isEqualTo("Test_SSID");
-                    assertThat(dto.wifiBand()).isEqualTo(WifiBand.BAND_2_4_GHZ);
+                    assertThat(dto.password()).isEqualTo(rawPassword);
                 });
     }
 

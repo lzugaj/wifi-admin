@@ -28,7 +28,14 @@ public class WifiConfigurationService {
 
     public WifiConfigurationDTO getWifiConfiguration(String cpeId) {
         var wifiConfiguration = getWifiConfigurationEntity(cpeId);
-        return wifiConfigurationMapper.toDTO(wifiConfiguration);
+        var responseDto = wifiConfigurationMapper.toDTO(wifiConfiguration);
+        return new WifiConfigurationDTO(
+                responseDto.cpeId(),
+                responseDto.wifiBand(),
+                responseDto.ssid(),
+                responseDto.encryptionType(),
+                cryptoService.decrypt(wifiConfiguration.getPassword())
+        );
     }
 
     public Page<WifiConfiguration> getWifiConfigurations(Pageable pageable) {

@@ -13,8 +13,8 @@ Samu backend aplikaciju potrebno je napraviti kao PR na ovaj GitHub repozitorij.
 
 Kandidat implementira **REST API** koji:
 
-- izlaže dvije metode opisane u [openapi/openapi.yaml](src/main/resources/openapi/openapi.yaml);
-- u pozadini, kao **SOAP klijent**, poziva vanjsku platformu opisanu u [wsdl/wifi-platform.wsdl](src/main/resources/wsdl/wifi-platform.wsdl);
+- izlaže dvije metode opisane u [openapi/openapi.yaml](openapi/openapi.yaml);
+- u pozadini, kao **SOAP klijent**, poziva vanjsku platformu opisanu u [wsdl/wifi-platform.wsdl](wsdl/wifi-platform.wsdl);
 - mapira isti poslovni model iz REST JSON-a u SOAP poruke i obratno.
 
 Operacija `updateCpeId` u SOAP-u i WSDL-u **mijenja WiFi konfiguraciju** CPE-a (SSID, pojas, šifriranje, lozinka itd.), iako naziv sadrži „CpeId“ — to je naziv operacije na platformi, ne samo promjena identifikatora.
@@ -104,7 +104,7 @@ curl -s -X POST "http://localhost:8080/platform" \
 
 ## Podaci u mocku (seed + in‑memory)
 
-- U [mockoon/platform-mock.json](src/main/resources/mockoon/platform-mock.json) postoji **data bucket** s najmanje **12** predefiniranih CPE zapisa (`CPE_001` … `CPE_012`) s različitim kombinacijama pojasa (2.4 / 5 GHz), šifriranja i lozinke.
+- U [mockoon/platform-mock.json](mockoon/platform-mock.json) postoji **data bucket** s najmanje **12** predefiniranih CPE zapisa (`CPE_001` … `CPE_012`) s različitim kombinacijama pojasa (2.4 / 5 GHz), šifriranja i lozinke.
 - **`updateCpeId`** ažurira zapis u memoriji Mockoona (`setData` + `merge`). Nova lozinka vidljiva je na sljedećem **`getCpeID`** dok mock radi.
 - **Restart kontejnera** (`docker compose restart`) ili novo pokretanje vraća **početne seed vrijednosti** iz JSON datoteke.
 - Mock **ne zapisuje** runtime promjene natrag u datoteku na disku — to je ograničenje Mockoona, prikladno za ovaj zadatak.
@@ -134,7 +134,7 @@ curl -s -X POST "http://localhost:8080/platform" \
 
 | Datoteka | Opis |
 |----------|------|
-| [openapi/openapi.yaml](src/main/resources/openapi/openapi.yaml) | OpenAPI **3.0.3** za REST API |
-| [wsdl/wifi-platform.wsdl](src/main/resources/wsdl/wifi-platform.wsdl) | WSDL platforme (SOAP 1.1, document/literal) |
-| [mockoon/platform-mock.json](src/main/resources/mockoon/platform-mock.json) | Mockoon okruženje (generirano skriptom) |
+| [openapi/openapi.yaml](openapi/openapi.yaml) | OpenAPI **3.0.3** za REST API |
+| [wsdl/wifi-platform.wsdl](wsdl/wifi-platform.wsdl) | WSDL platforme (SOAP 1.1, document/literal) |
+| [mockoon/platform-mock.json](mockoon/platform-mock.json) | Mockoon okruženje (generirano skriptom) |
 | [docker-compose.yml](docker-compose.yml) | Mockoon CLI kontejner |
